@@ -1,0 +1,17 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| AeroSim Pro generated case — transportProperties                            |
+|   nu = mu / rho  with mu={{ "%.4g"|format(dynamic_viscosity) }} Pa.s, rho={{ "%.4f"|format(air_density) }} kg/m^3   |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+transportModel  Newtonian;
+
+nu              [0 2 -1 0 0 0 0] {{ "%.6g"|format(nu) }};
+// ************************************************************************* //

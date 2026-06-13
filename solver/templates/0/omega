@@ -1,0 +1,48 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| AeroSim Pro generated case — field omega (specific dissipation rate)        |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform {{ "%.6g"|format(omega) }};
+
+boundaryField
+{
+    inlet
+    {
+        type            turbulentMixingLengthFrequencyInlet;
+        mixingLength    {{ "%.6g"|format(turbulence_length) }};
+        value           uniform {{ "%.6g"|format(omega) }};
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    ground
+    {
+        type            omegaWallFunction;
+        value           uniform {{ "%.6g"|format(omega) }};
+    }
+    top
+    {
+        type            slip;
+    }
+    sides
+    {
+        type            {{ "slip" if yaw_deg == 0.0 else "zeroGradient" }};
+    }
+    car
+    {
+        type            omegaWallFunction;
+        value           uniform {{ "%.6g"|format(omega) }};
+    }
+}
+// ************************************************************************* //

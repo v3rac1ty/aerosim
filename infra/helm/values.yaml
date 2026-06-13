@@ -1,0 +1,37 @@
+# Helm values for AeroSim Pro. Override per environment.
+
+image:
+  backend: ghcr.io/aerosim/backend:latest
+  frontend: ghcr.io/aerosim/frontend:latest
+
+backend:
+  replicas: 2
+  resources:
+    requests: { cpu: "500m", memory: "512Mi" }
+    limits: { cpu: "1", memory: "1Gi" }
+
+# Solver workers scale with queue depth via KEDA.
+worker:
+  minReplicas: 0
+  maxReplicas: 4 # MVP: 4 concurrent solver workers (spec section 01)
+  resources:
+    requests: { cpu: "4", memory: "16Gi" }
+    limits: { cpu: "8", memory: "64Gi" } # hard 64Gi cap per pod (risk register)
+
+keda:
+  enabled: true
+  redisListName: aerosim.queue
+  lagThreshold: 1
+
+redis:
+  enabled: true
+postgres:
+  enabled: true
+minio:
+  enabled: true
+  bucket: aerosim-runs
+
+ingress:
+  enabled: true
+  host: aerosim.example.com
+  tls: true

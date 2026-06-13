@@ -1,0 +1,48 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| AeroSim Pro generated case — field k (turbulent kinetic energy)             |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform {{ "%.6g"|format(k) }};
+
+boundaryField
+{
+    inlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       {{ "%.4f"|format(turbulence_intensity) }};
+        value           uniform {{ "%.6g"|format(k) }};
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    ground
+    {
+        type            kqRWallFunction;
+        value           uniform {{ "%.6g"|format(k) }};
+    }
+    top
+    {
+        type            slip;
+    }
+    sides
+    {
+        type            {{ "slip" if yaw_deg == 0.0 else "zeroGradient" }};
+    }
+    car
+    {
+        type            kqRWallFunction;
+        value           uniform {{ "%.6g"|format(k) }};
+    }
+}
+// ************************************************************************* //

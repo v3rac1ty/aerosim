@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| AeroSim Pro generated case — controlDict                                    |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     {{ "MRFSimpleFoam" if cornering else "simpleFoam" }};
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         {{ max_iterations }};
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   {{ write_interval }};
+purgeWrite      2;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            ( "libforces.so" );
+        writeControl    timeStep;
+        writeInterval   1;
+        log             true;
+
+        patches         ( car );
+        rho             rhoInf;
+        rhoInf          {{ "%.4f"|format(air_density) }};
+
+        // Body axes: drag along flow, lift up (+Z), pitch about +Y
+        liftDir         (0 0 1);
+        dragDir         ({{ "%.6f"|format(drag_dir_x) }} {{ "%.6f"|format(drag_dir_y) }} 0);
+        pitchAxis       (0 1 0);
+
+        CofR            ({{ "%.6f"|format(cofr_x) }} 0 0);
+        magUInf         {{ "%.6f"|format(speed_ms) }};
+        lRef            {{ "%.6f"|format(wheelbase) }};
+        Aref            {{ "%.6f"|format(ref_area) }};
+    }
+}
+// ************************************************************************* //

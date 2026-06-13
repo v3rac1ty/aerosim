@@ -1,0 +1,28 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| AeroSim Pro generated case — MRFProperties (cornering mode)                 |
+|   Active only when cornering is enabled: omega = V / R                       |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      MRFProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+{% if cornering %}
+MRF1
+{
+    cellZone        rotatingZone;
+    active          yes;
+
+    nonRotatingPatches ( inlet outlet top );
+
+    origin          (0 0 0);
+    axis            (0 0 1);
+    omega           {{ "%.6g"|format(omega_mrf) }};   // rad/s = vehicle_speed_ms / corner_radius_m
+}
+{% else %}
+// Cornering disabled — no rotating reference frame for this run.
+{% endif %}
+// ************************************************************************* //

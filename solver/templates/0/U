@@ -1,0 +1,47 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| AeroSim Pro generated case — field U                                        |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform ({{ "%.6f"|format(Ux) }} {{ "%.6f"|format(Uy) }} {{ "%.6f"|format(Uz) }});
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform ({{ "%.6f"|format(Ux) }} {{ "%.6f"|format(Uy) }} {{ "%.6f"|format(Uz) }});
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    ground
+    {
+        // Rolling-road: ground translates at freestream to avoid a boundary layer.
+        type            movingWallVelocity;
+        value           uniform ({{ "%.6f"|format(Ux) }} {{ "%.6f"|format(Uy) }} 0);
+    }
+    top
+    {
+        type            slip;
+    }
+    sides
+    {
+        type            {{ "slip" if yaw_deg == 0.0 else "zeroGradient" }};
+    }
+    car
+    {
+        type            noSlip;
+    }
+}
+// ************************************************************************* //

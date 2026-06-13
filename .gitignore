@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.local
+
+# Env / secrets
+.env
+*.env
+!.env.example
+
+# Solver work + artefacts
+.aerosim_work/
+*.foam
+postProcessing/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Test + coverage artefacts
+backend/.coverage
+backend/htmlcov/
+solver/.pytest_cache/
+backend/.pytest_cache/
+frontend/playwright-report/
+frontend/test-results/
+
+# Build outputs
+frontend/dist/
+
+# Logs
+*.log
+celerybeat-schedule

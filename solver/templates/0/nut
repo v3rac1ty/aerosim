@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| AeroSim Pro generated case — field nut (turbulent viscosity)                |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      nut;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    ground
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
+    top
+    {
+        type            slip;
+    }
+    sides
+    {
+        type            {{ "slip" if yaw_deg == 0.0 else "calculated" }};
+        value           uniform 0;
+    }
+    car
+    {
+        type            nutkWallFunction;
+        value           uniform 0;
+    }
+}
+// ************************************************************************* //

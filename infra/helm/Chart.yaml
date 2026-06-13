@@ -1,0 +1,6 @@
+apiVersion: v2
+name: aerosim-pro
+description: AeroSim Pro — browser-based CFD platform for motorsport
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
