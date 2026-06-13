@@ -12,15 +12,15 @@ services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_USER: aerosim
-      POSTGRES_PASSWORD: aerosim
-      POSTGRES_DB: aerosim
+      POSTGRES_USER: ${POSTGRES_USER:-aerosim}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-aerosim}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U aerosim"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aerosim}"]
       interval: 5s
       timeout: 3s
       retries: 5
@@ -29,8 +29,8 @@ services:
     image: minio/minio:latest
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}
     ports:
       - "9000:9000"
       - "9001:9001"
