@@ -103,7 +103,7 @@ export default function App() {
         onRun={handleRun}
         running={running}
       />
-      <CenterViewer fileName={file?.name ?? null} run={run} yawDeg={params.yaw_deg} />
+      <CenterViewer file={file} run={run} yawDeg={params.yaw_deg} />
       <RightPanel
         run={run}
         residuals={residuals}
